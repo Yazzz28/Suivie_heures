@@ -184,12 +184,16 @@ final class AdminController extends AbstractController
         );
     }
 
-    #[Route('/admin/delete/{userId}', name: 'app_admin_delete')]
+    #[Route('/admin/delete/{userId}', name: 'app_admin_delete', methods: ['POST'])]
     public function deleteUser(
         int $userId,
+        Request $request,
         UserRepository $userRepository,
         EntityManagerInterface $entityManager
     ): Response {
+        if (!$this->isCsrfTokenValid('delete_user_' . $userId, (string) $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Jeton de sécurité invalide.');
+        }
         $user = $userRepository->find($userId);
         if (!$user) {
             throw $this->createNotFoundException(self::USER_NOT_FOUND);

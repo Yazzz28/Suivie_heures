@@ -10,7 +10,9 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Security\Voter\WorkVoter;
 use App\Service\WorkManager;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class WorkController extends AbstractController
 {
@@ -70,6 +72,7 @@ final class WorkController extends AbstractController
     }
 
     #[Route('/{id}/edit/{work}', name: 'app_work_edit')]
+    #[IsGranted(WorkVoter::OWNER, subject: 'work', statusCode: 404)]
     public function edit(Request $request, Work $work, EntityManagerInterface $em, WorkManager $workManager): Response
     {
         $user = $this->getUser();
@@ -94,7 +97,8 @@ final class WorkController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/delete/{work}', name: 'app_work_delete')]
+    #[Route('/{id}/delete/{work}', name: 'app_work_delete', methods: ['POST'])]
+    #[IsGranted(WorkVoter::OWNER, subject: 'work', statusCode: 404)]
     public function delete(Request $request, Work $work, EntityManagerInterface $em): Response
     {
         $user = $this->getUser();

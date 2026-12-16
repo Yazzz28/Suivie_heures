@@ -17,6 +17,7 @@
                                 <form action="{{ path('app_admin_delete', { userId: user.id }) }}" method="post"
                                       onsubmit="return confirm('Confirmer la suppression de {{ user.firstName }} ?');"
                                       style="display: inline;">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete_user_' ~ user.id) }}">
                                     <button type="submit" class="delete-user-btn">🗑️</button>
                                 </form>
                             </div>
