@@ -8,22 +8,22 @@
 
         <ul class="nav">
             <li class="nav-item">
-                <a class="nav-link{% if app.request.get('_route') starts with 'app_login' %} active{% endif %}"
+                <a class="nav-link{% if app.current_route starts with 'app_login' %} active{% endif %}"
                    href="{{ path('app_login') }}">Accueil</a>
             </li>
             {% if app.user %}
                 <li class="nav-item">
-                    <a class="nav-link{% if app.request.get('_route') starts with 'app_work_' %} active{% endif %}"
+                    <a class="nav-link{% if app.current_route starts with 'app_work_' %} active{% endif %}"
                        href="{{ path('app_work_index', {'id': app.user.id}) }}">Mes heures</a>
                 </li>
             {% endif %}
             {% if is_granted('ROLE_ADMIN') %}
                 <li class="nav-item">
-                    <a class="nav-link{% if app.request.get('_route') starts with 'app_admin' %} active{% endif %}"
+                    <a class="nav-link{% if app.current_route starts with 'app_admin' %} active{% endif %}"
                        href="{{ path('app_admin') }}">Administration</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link{% if app.request.get('_route') == 'app_admin_edit_transport' %} active{% endif %}"
+                    <a class="nav-link{% if app.current_route == 'app_admin_edit_transport' %} active{% endif %}"
                        href="{{ path('app_admin_edit_transport') }}">Modifier Transport</a>
                 </li>
             {% endif %}
@@ -36,11 +36,11 @@
                 </li>
             {% else %}
                 <li class="nav-item">
-                    <a class="nav-link{% if app.request.get('_route') == 'app_login' %} active{% endif %}"
+                    <a class="nav-link{% if app.current_route == 'app_login' %} active{% endif %}"
                        href="{{ path('app_login') }}">Connexion</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link{% if app.request.get('_route') == 'app_register' %} active{% endif %}"
+                    <a class="nav-link{% if app.current_route == 'app_register' %} active{% endif %}"
                        href="{{ path('app_register') }}">Inscription</a>
                 </li>
             {% endif %}

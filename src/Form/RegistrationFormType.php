@@ -23,19 +23,17 @@ class RegistrationFormType extends AbstractType
                     'placeholder' => 'Entrez votre adresse email',
                 ],
                 'constraints' => [
-                    new NotBlank([
-                        'message' => 'Veuillez entrer une adresse email',
-                    ]),
-                    new Length([
-                        'min' => 6,
-                        'minMessage' => 'Votre adresse email doit contenir au moins {{ limit }} caractères',
-                        'max' => 180,
-                    ]),
+                    new NotBlank(
+                        message: 'Veuillez entrer une adresse email',
+                    ),
+                    new Length(
+                        min: 6,
+                        minMessage: 'Votre adresse email doit contenir au moins {{ limit }} caractères',
+                        max: 180,
+                    ),
                     new Email(
-                        [
-                            'message' => 'Veuillez entrer une adresse email valide',
-                        ]
-                    )
+                        message: 'Veuillez entrer une adresse email valide',
+                    ),
                 ],
             ])
             ->add('firstName', null, [
@@ -44,9 +42,9 @@ class RegistrationFormType extends AbstractType
                     'placeholder' => 'Entrez votre prénom',
                 ],
                 'constraints' => [
-                    new NotBlank([
-                        'message' => 'Veuillez entrer votre prénom',
-                    ]),
+                    new NotBlank(
+                        message: 'Veuillez entrer votre prénom',
+                    ),
                 ],
             ])
             ->add('lastName', null, [
@@ -55,9 +53,9 @@ class RegistrationFormType extends AbstractType
                     'placeholder' => 'Entrez votre nom',
                 ],
                 'constraints' => [
-                    new NotBlank([
-                        'message' => 'Veuillez entrer votre nom',
-                    ]),
+                    new NotBlank(
+                        message: 'Veuillez entrer votre nom',
+                    ),
                 ],
             ])
             ->add('plainPassword', PasswordType::class, [
@@ -67,15 +65,15 @@ class RegistrationFormType extends AbstractType
                 'label' => 'Mot de passe',
                 'attr' => ['autocomplete' => 'new-password'],
                 'constraints' => [
-                    new NotBlank([
-                        'message' => 'Please enter a password',
-                    ]),
-                    new Length([
-                        'min' => 6,
-                        'minMessage' => 'Your password should be at least {{ limit }} characters',
+                    new NotBlank(
+                        message: 'Please enter a password',
+                    ),
+                    new Length(
+                        min: 6,
+                        minMessage: 'Your password should be at least {{ limit }} characters',
                         // max length allowed by Symfony for security reasons
-                        'max' => 4096,
-                    ]),
+                        max: 4096,
+                    ),
                 ],
             ])
         ;
