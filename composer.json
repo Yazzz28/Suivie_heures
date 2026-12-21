@@ -31,7 +31,7 @@
         "symfony/yaml": "7.4.*",
         "symfonycasts/verify-email-bundle": "^1.17.3",
         "twig/extra-bundle": "^2.12|^3.21",
-        "twig/twig": "^2.12|^3.21.1"
+        "twig/twig": "^2.12|^3.32.1"
     },
     "require-dev": {
         "doctrine/doctrine-fixtures-bundle": "^4.1",
